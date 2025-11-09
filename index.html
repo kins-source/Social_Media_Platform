@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ConnectoVIA - Social Media Platform</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css">
+-  <script src="app.js"></script>
++  <script src="app.js" defer></script>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <div class="header-content">
+        <div class="brand">
+          <h1>ConnectoVIA</h1>
+          <p>Next-gen Social Media</p>
+        </div>
+        <button id="messages-btn" class="nav-btn">
+          <i class="fas fa-comment"></i>
+          <span class="badge">3</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="main-layout">
+      <!-- Main Content -->
+      <div class="main-content">
+        <!-- Tabs -->
+        <div class="tabs">
+          <div class="tab active" data-tab="feed">
+            <i class="fas fa-infinity"></i>
+            Feed
+          </div>
+          <div class="tab" data-tab="reels">
+            <i class="fas fa-film"></i>
+            Reels
+          </div>
+          <div class="tab" data-tab="explore">
+            <i class="fas fa-compass"></i>
+            Explore
+          </div>
+        </div>
+
+        <!-- Feed Section -->
+        <div id="feed-section" class="fade-in">
+          <!-- Posts will be injected here -->
+        </div>
+
+        <!-- Reels Section (hidden by default) -->
+        <div id="reels-section" class="reels-grid" style="display: none;">
+          <!-- Reels will be injected -->
+        </div>
+
+        <!-- Explore Section (hidden by default) -->
+        <div id="explore-section" class="explore-grid" style="display: none;">
+          <!-- Explore items -->
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="sidebar">
+        <!-- Connections -->
+        <div class="card sidebar-section">
+          <div class="section-header">
+            <i class="fas fa-users" style="color: #8b5cf6;"></i>
+            <h2 class="section-title">Connections</h2>
+          </div>
+          <div id="friends-list">
+            <!-- Friends injected by JS -->
+          </div>
+        </div>
+
+        <!-- Suggestions -->
+        <div class="card sidebar-section">
+          <div class="section-header">
+            <i class="fas fa-lightbulb" style="color: #f59e0b;"></i>
+            <h2 class="section-title">Suggestions</h2>
+          </div>
+          <div id="suggestions-list">
+            <!-- Suggestions injected -->
+          </div>
+        </div>
+
+        <!-- Create Post Button -->
+        <button id="create-post-btn" class="btn-primary">
+          <i class="fas fa-plus"></i>
+          Create Post
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Messages Modal -->
+  <div id="messages-modal" class="messages-modal">
+    <div class="messages-header">
+      <h2>Messages</h2>
+      <button id="close-messages" class="close-modal">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div id="messages-list">
+      <!-- Messages injected -->
+    </div>
+  </div>
+
+  <!-- Modal Overlay -->
+  <div id="modal-overlay" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Create New Post</h3>
+        <button id="close-modal" class="close-modal">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div id="preview-area" class="preview-area">
+          <div class="upload-prompt">
+            <i class="fas fa-folder-open upload-icon"></i>
+            <div class="upload-text">Select from device</div>
+            <div class="upload-sub">Photos, videos, or reels</div>
+          </div>
+          <img id="preview-img" class="preview-img" alt="Preview">
+          <input type="file" id="file-input" accept="image/*,video/*">
+        </div>
+        <div class="form">
+          <div class="form-group">
+            <label class="form-label">
+              <i class="fas fa-hashtag"></i>
+              Caption
+            </label>
+            <textarea id="post-caption" placeholder="Share your story..."></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">
+              <i class="fas fa-map-marker-alt"></i>
+              Location
+            </label>
+            <input type="text" id="post-location" placeholder="Add location">
+          </div>
+          <div class="form-group">
+            <label class="form-label">
+              <i class="fas fa-tags"></i>
+              Tags
+            </label>
+            <input type="text" id="post-tags" placeholder="e.g., travel, nature, sunset">
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="cancel-btn" class="btn-outline">Cancel</button>
+        <button id="submit-btn" class="btn-primary">Post</button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
+
